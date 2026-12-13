@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The parameters $\\alpha$ and $\\beta$ are positive real numbers",
+      "id": "positive-parameters",
+      "lean_fragment": "∀ α β : ℝ, 0 < α → 0 < β",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\alpha/\\beta$ is irrational.",
+      "id": "irrational-ratio",
+      "lean_fragment": "Irrational (α / β)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Interleave the two sequences $\\bigl(\\lfloor 2^n\\alpha\\rfloor\\bigr)_{n\\ge 0}$ and $\\bigl(\\lfloor 2^n\\beta\\rfloor\\bigr)_{n\\ge 0}$.",
+      "id": "dyadic-interleave",
+      "lean_fragment": "if i % 2 = 0 then Int.floor ((2 : ℝ) ^ (i / 2) * α)\n        else Int.floor ((2 : ℝ) ^ (i / 2) * β)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each sequence position may be used at most once in a sum. Positions with equal values may be used separately.",
+      "id": "finite-positions",
+      "lean_fragment": "∃ F : Finset ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the resulting sequence complete for every pair of parameters satisfying the assumptions? In other words, can every sufficiently large integer $m$ be written as",
+      "id": "integer-threshold",
+      "lean_fragment": "∃ N : ℤ, ∀ m : ℤ, N ≤ m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "m=\\sum_{i\\in I}\\lfloor 2^i\\alpha\\rfloor+\\sum_{j\\in J}\\lfloor 2^j\\beta\\rfloor",
+      "id": "sum-representation",
+      "lean_fragment": "m = Finset.sum F (fun i =>\n        if i % 2 = 0 then Int.floor ((2 : ℝ) ^ (i / 2) * α)\n        else Int.floor ((2 : ℝ) ^ (i / 2) * β))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bd1681b309d98fd9cb69cdc6fbbc48f42374ea93",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the base-two question as an integer threshold for each admissible parameter pair. It represents each sum by a finite set of interleaved positions, preserving separate occurrences of equal values.",
+      "credit": "Ronald L. Graham posed the question in 1971, and Paul Erdős and Graham restated it in 1980. Yingzhe Yu and Kani Chen gave a written proof and a Lean formalization in 2026. They also proved strong completeness of the nonzero value set after arbitrary finite deletions.",
+      "motivation": "Taking floors gives two integer sequences with exponential growth. Graham asked whether the irrational relation between their scales still leaves enough subset sums to represent every sufficiently large integer.",
+      "statement": "Interleave the two sequences $\\bigl(\\lfloor 2^n\\alpha\\rfloor\\bigr)_{n\\ge 0}$ and $\\bigl(\\lfloor 2^n\\beta\\rfloor\\bigr)_{n\\ge 0}$. Is the resulting sequence complete for every pair of parameters satisfying the assumptions? In other words, can every sufficiently large integer $m$ be written as\n$$\nm=\\sum_{i\\in I}\\lfloor 2^i\\alpha\\rfloor+\\sum_{j\\in J}\\lfloor 2^j\\beta\\rfloor\n$$\nfor some finite sets $I,J\\subseteq\\mathbb{N}$?",
+      "title": "Erdős Problem 354 (i) — Completeness of two dyadic floor sequences"
+    },
+    "zh": {
+      "contribution": "Lean 目标为每对合格参数刻画底数二的完备性，用一个整数阈值和交错序列的有限位置集表示整数上尾，保留同值项的各次出现。",
+      "credit": "Ronald L. Graham 于 1971 年提出本问，Paul Erdős 与 Graham 于 1980 年重述。Yingzhe Yu 和 Kani Chen 于 2026 年给出书面证明及 Lean 形式化，并证明任意删去有限多个值后，剩余非零值仍能以互异值之和覆盖整数上尾。",
+      "motivation": "两个取整序列都按指数速度增长。Graham 问，当两个正实数参数的比值无理时，按位置选项求和能否覆盖每个充分大的整数。",
+      "statement": "把序列 $\\bigl(\\lfloor 2^n\\alpha\\rfloor\\bigr)_{n\\ge 0}$ 和 $\\bigl(\\lfloor 2^n\\beta\\rfloor\\bigr)_{n\\ge 0}$ 交错排列。对每一对满足假设的参数，所得序列都完备吗？也就是说，每个充分大的整数 $m$ 是否都能写成\n$$\nm=\\sum_{i\\in I}\\lfloor 2^i\\alpha\\rfloor+\\sum_{j\\in J}\\lfloor 2^j\\beta\\rfloor\n$$\n其中 $I,J\\subseteq\\mathbb{N}$ 是有限集合？",
+      "title": "Erdős 第 354 题第一问（两个二倍增长取整序列的完备性）"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-090943-79AB-CompletenessOfTwoDyadicFloorSequences",
+  "review_scope": {
+    "boundary_cases": "保留指数零、相同数值的不同位置和空和。原文的充分大允许提高整数阈值，等价于覆盖充分大的自然数。",
+    "correspondence": {
+      "conclusion": "每对参数有整数 N，使任一整数 m ≥ N 都能表示为交错序列在某个有限自然位置集上的值之和。",
+      "correspondence": "从有限指数集 I、J 映到偶数与奇数位置，再取并集。反向按奇偶分割并取自然数商即可恢复 I、J。整数 atTop 的最终性等价于所列阈值断言。",
+      "definitions": "自然位置 2k 对应 ⌊2^k α⌋，位置 2k+1 对应 ⌊2^k β⌋。有限位置集实现原文每位置一个零或一系数。",
+      "hypotheses": "α、β 是任意正实数，且 α/β 无理。所有指数是自然数，包含零。",
+      "reviewer": "site-review-3DoTDVzMVVCPii2OvD2Z5KIRah0RVqxom_mEFC0ONKA",
+      "scope": "本条是固定底数二的第一问，文献已证明正向。第二问量化一个通用于所有参数的替代底数。强完备性是 Yu–Chen 的另一个结论。",
+      "source_statement": "Graham 1971 年印本第 36 页第 12 题从两列零次幂取整项开始，先问底数二的交错序列是否完备。第 24 页明定完备性和有限位置和。"
+    },
+    "dependencies": "冻结目标仅用 Mathlib 的实数、无理性、整数取整、自然数运算与有限和。固定公开 Lean 用同一交错定义和整数 Filter.atTop。Yu–Chen 的上游适配声明提供已有解答证据。",
+    "domains": "参数与幂的底数在 ℝ，指数和位置在 ℕ。Int.floor 返回 ℤ，阈值、待表示值和有限和也在 ℤ。",
+    "nonvacuity": "α 为二的正平方根、β 为一给出一对合格参数。任意整数 N 都有无限多个 m ≥ N，故阈值后的断言有实际内容。",
+    "preparer": "site-publication-bd1681b309d98fd9cb69cdc6fbbc48f42374ea93",
+    "reviewer": "site-review-3DoTDVzMVVCPii2OvD2Z5KIRah0RVqxom_mEFC0ONKA",
+    "source_sha256": "da7dbab72bea2e136875ff39ee07ca7d160903dd1dca9229c52662adbaa53187",
+    "target_digest": "6b4e99e174d3966aa85fc82895ec52d4cc771511a8c1b8b6adfa7cae226378bf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ronald L. Graham"
+    ],
+    "locator": "Graham (1971), Printed p. 36, Problem 12, first question on base two.",
+    "path": "README.md",
+    "prior_credit": "Graham posed the question in 1971. Yingzhe Yu and Kani Chen proved the full indexed statement in 2026 and obtained strong completeness of the set of nonzero values under finite deletions.",
+    "revision": "bd1681b309d98fd9cb69cdc6fbbc48f42374ea93",
+    "sha256": "da7dbab72bea2e136875ff39ee07ca7d160903dd1dca9229c52662adbaa53187"
+  },
+  "source_digest": "da7dbab72bea2e136875ff39ee07ca7d160903dd1dca9229c52662adbaa53187",
+  "sources": {
+    "README.md": {
+      "sha256": "da7dbab72bea2e136875ff39ee07ca7d160903dd1dca9229c52662adbaa53187"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ α β : ℝ, 0 < α → 0 < β → Irrational (α / β) →\n    ∃ N : ℤ, ∀ m : ℤ, N ≤ m →\n      ∃ F : Finset ℕ, m = Finset.sum F (fun i =>\n        if i % 2 = 0 then Int.floor ((2 : ℝ) ^ (i / 2) * α)\n        else Int.floor ((2 : ℝ) ^ (i / 2) * β))\n)\n",
+    "state": "preparing",
+    "target_digest": "6b4e99e174d3966aa85fc82895ec52d4cc771511a8c1b8b6adfa7cae226378bf"
+  },
+  "target_id": "proposition"
+}

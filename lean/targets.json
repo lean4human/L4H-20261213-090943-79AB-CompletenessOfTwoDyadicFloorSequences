@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "6b4e99e174d3966aa85fc82895ec52d4cc771511a8c1b8b6adfa7cae226378bf",
-      "source": {
-        "revision": "bd1681b309d98fd9cb69cdc6fbbc48f42374ea93",
-        "path": "README.md",
-        "sha256": "da7dbab72bea2e136875ff39ee07ca7d160903dd1dca9229c52662adbaa53187",
-        "authors": [
-          "Ronald L. Graham"
-        ],
-        "locator": "Graham (1971), Printed p. 36, Problem 12, first question on base two.",
-        "prior_credit": "Graham posed the question in 1971. Yingzhe Yu and Kani Chen proved the full indexed statement in 2026 and obtained strong completeness of the set of nonzero values under finite deletions."
-      },
       "reading": {
         "en": {
           "statement": "Interleave the two sequences $\\bigl(\\lfloor 2^n\\alpha\\rfloor\\bigr)_{n\\ge 0}$ and $\\bigl(\\lfloor 2^n\\beta\\rfloor\\bigr)_{n\\ge 0}$. Is the resulting sequence complete for every pair of parameters satisfying the assumptions? In other words, can every sufficiently large integer $m$ be written as\n$$\nm=\\sum_{i\\in I}\\lfloor 2^i\\alpha\\rfloor+\\sum_{j\\in J}\\lfloor 2^j\\beta\\rfloor\n$$\nfor some finite sets $I,J\\subseteq\\mathbb{N}$?",
@@ -35,7 +23,43 @@
           "title": "Erdős 第 354 题第一问（两个二倍增长取整序列的完备性）",
           "value": "该命题刻画任意正实数参数在比值为无理数时，两个二倍增长取整序列的交错序列能否按位置表示每个充分大的整数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "保留指数零、相同数值的不同位置和空和。原文的充分大允许提高整数阈值，等价于覆盖充分大的自然数。",
+        "correspondence": {
+          "conclusion": "每对参数有整数 N，使任一整数 m ≥ N 都能表示为交错序列在某个有限自然位置集上的值之和。",
+          "correspondence": "从有限指数集 I、J 映到偶数与奇数位置，再取并集。反向按奇偶分割并取自然数商即可恢复 I、J。整数 atTop 的最终性等价于所列阈值断言。",
+          "definitions": "自然位置 2k 对应 ⌊2^k α⌋，位置 2k+1 对应 ⌊2^k β⌋。有限位置集实现原文每位置一个零或一系数。",
+          "hypotheses": "α、β 是任意正实数，且 α/β 无理。所有指数是自然数，包含零。",
+          "reviewer": "site-review-3DoTDVzMVVCPii2OvD2Z5KIRah0RVqxom_mEFC0ONKA",
+          "scope": "本条是固定底数二的第一问，文献已证明正向。第二问量化一个通用于所有参数的替代底数。强完备性是 Yu–Chen 的另一个结论。",
+          "source_statement": "Graham 1971 年印本第 36 页第 12 题从两列零次幂取整项开始，先问底数二的交错序列是否完备。第 24 页明定完备性和有限位置和。"
+        },
+        "dependencies": "冻结目标仅用 Mathlib 的实数、无理性、整数取整、自然数运算与有限和。固定公开 Lean 用同一交错定义和整数 Filter.atTop。Yu–Chen 的上游适配声明提供已有解答证据。",
+        "domains": "参数与幂的底数在 ℝ，指数和位置在 ℕ。Int.floor 返回 ℤ，阈值、待表示值和有限和也在 ℤ。",
+        "evidence": {
+          "audit_sha256": "a1184b962e0caf18b7861f57c18f1f8776dd034f3d36633bd7329b3c53f7cc53",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4c836d154b12f0bc33c174450121f3046b62dc55658fa633ca57812c2c41e764"
+        },
+        "nonvacuity": "α 为二的正平方根、β 为一给出一对合格参数。任意整数 N 都有无限多个 m ≥ N，故阈值后的断言有实际内容。",
+        "preparer": "site-publication-bd1681b309d98fd9cb69cdc6fbbc48f42374ea93",
+        "reviewer": "site-review-3DoTDVzMVVCPii2OvD2Z5KIRah0RVqxom_mEFC0ONKA",
+        "source_sha256": "da7dbab72bea2e136875ff39ee07ca7d160903dd1dca9229c52662adbaa53187",
+        "target_digest": "6b4e99e174d3966aa85fc82895ec52d4cc771511a8c1b8b6adfa7cae226378bf"
+      },
+      "source": {
+        "authors": [
+          "Ronald L. Graham"
+        ],
+        "locator": "Graham (1971), Printed p. 36, Problem 12, first question on base two.",
+        "path": "README.md",
+        "prior_credit": "Graham posed the question in 1971. Yingzhe Yu and Kani Chen proved the full indexed statement in 2026 and obtained strong completeness of the set of nonzero values under finite deletions.",
+        "revision": "bd1681b309d98fd9cb69cdc6fbbc48f42374ea93",
+        "sha256": "da7dbab72bea2e136875ff39ee07ca7d160903dd1dca9229c52662adbaa53187"
+      },
+      "state": "ready",
+      "target_digest": "6b4e99e174d3966aa85fc82895ec52d4cc771511a8c1b8b6adfa7cae226378bf"
     }
   }
 }
