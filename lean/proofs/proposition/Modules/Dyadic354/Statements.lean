@@ -28,7 +28,7 @@ Source revision c735d9389a79a2aa20fc04103d8890dd330b531e.
 Definitions adapted from The Formal Conjectures Authors, copyright 2025,
 Apache-2.0. See UPSTREAM.md and LICENSE.upstream.
 Reference commit a748dd915c908b21c4d864abf239f61049fa9d96.
-Only definitions are reproduced; no upstream conjecture theorem is imported.
+This file reproduces only definitions from the upstream source.
 -/
 import Dyadic354.Basic
 import Mathlib.NumberTheory.Real.Irrational
