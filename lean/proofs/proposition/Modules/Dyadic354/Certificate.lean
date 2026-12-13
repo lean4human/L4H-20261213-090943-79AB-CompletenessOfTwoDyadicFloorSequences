@@ -55,7 +55,7 @@ def support (mask thirdMask : ℕ) : Finset (Fin 6) :=
 def coefficient (mask thirdMask : ℕ) : Linear :=
   ⟨∑ i ∈ support mask thirdMask, aCoeff i, ∑ i ∈ support mask thirdMask, bCoeff i⟩
 
-def constant (first second third : Digits) (mask thirdMask : ℕ) : ℤ :=
+def digitOffset (first second third : Digits) (mask thirdMask : ℕ) : ℤ :=
   ∑ i ∈ support mask thirdMask, constants first second third i
 
 def weights (first second third : Digits) (d K p q : ℤ) (i : Fin 6) : ℤ :=
@@ -63,14 +63,14 @@ def weights (first second third : Digits) (d K p q : ℤ) (i : Fin 6) : ℤ :=
 
 /-- Affine mask evaluation is exactly the sum on its original finite support. -/
 theorem offset_eq_sum (first second third : Digits) (d K p q : ℤ) (mask tm : ℕ) :
-    d * K * (coefficient mask tm).eval p q + constant first second third mask tm =
+    d * K * (coefficient mask tm).eval p q + digitOffset first second third mask tm =
       ∑ i ∈ support mask tm, weights first second third d K p q i := by
   simp only [weights, Finset.sum_add_distrib, ← Finset.mul_sum,
-    ← Finset.sum_mul, coefficient, Linear.eval, constant]
+    ← Finset.sum_mul, coefficient, Linear.eval, digitOffset]
 
 theorem offset_isSubsetSum (first second third : Digits) (d K p q : ℤ) (mask tm : ℕ) :
     IsSubsetSum (weights first second third d K p q)
-      (d * K * (coefficient mask tm).eval p q + constant first second third mask tm) :=
+      (d * K * (coefficient mask tm).eval p q + digitOffset first second third mask tm) :=
   ⟨support mask tm, offset_eq_sum first second third d K p q mask tm⟩
 
 /-- This spells out the six actual weights from manuscript §3. -/
@@ -105,10 +105,10 @@ def NodeChecks (first second : Digits) (n : Node) : Prop :=
   n.mask0 < 16 ∧ n.mask1 < 16 ∧ n.thirdMask < 4 ∧
   EndpointsCheck n ∧ (n.hi.sub n.lo).Positive ∧
   ∀ third : Digits,
-    0 ≤ constant first second third n.mask0 n.thirdMask ∧
-    constant first second third n.mask1 n.thirdMask =
-      constant first second third n.mask0 n.thirdMask + 1 ∧
-    constant first second third n.mask1 n.thirdMask ≤ 22
+    0 ≤ digitOffset first second third n.mask0 n.thirdMask ∧
+    digitOffset first second third n.mask1 n.thirdMask =
+      digitOffset first second third n.mask0 n.thirdMask + 1 ∧
+    digitOffset first second third n.mask1 n.thirdMask ≤ 22
 
 instance (n : Node) : Decidable (EndpointsCheck n) := by unfold EndpointsCheck; infer_instance
 instance (f s : Digits) (n : Node) : Decidable (NodeChecks f s n) := by
@@ -124,8 +124,8 @@ def NodeMeaning (first second : Digits) (n : Node) (p q : ℤ) : Prop :=
     ((coefficient n.mask1 n.thirdMask).eval p q) + p + q ∧
   n.lo.eval p q < n.hi.eval p q ∧
   ∀ third : Digits, ∃ c : ℤ, 0 ≤ c ∧ c + 1 ≤ 22 ∧
-    constant first second third n.mask0 n.thirdMask = c ∧
-    constant first second third n.mask1 n.thirdMask = c + 1 ∧
+    digitOffset first second third n.mask0 n.thirdMask = c ∧
+    digitOffset first second third n.mask1 n.thirdMask = c + 1 ∧
     ∀ d K : ℤ,
       IsSubsetSum (weights first second third d K p q)
         (d*K*(coefficient n.mask0 n.thirdMask).eval p q + c) ∧
@@ -159,7 +159,7 @@ theorem node_sound (first second : Digits) (n : Node) (h : NodeChecks first seco
   refine ⟨hm0, hm1, htm, hl, hu, by omega, ?_⟩
   intro third
   obtain ⟨h0, h1, h22⟩ := hc third
-  refine ⟨constant first second third n.mask0 n.thirdMask, h0, by omega, rfl, h1, ?_⟩
+  refine ⟨digitOffset first second third n.mask0 n.thirdMask, h0, by omega, rfl, h1, ?_⟩
   intro d K
   constructor
   · exact offset_isSubsetSum first second third d K p q n.mask0 n.thirdMask

@@ -32,7 +32,7 @@ namespace Dyadic354.NodeRepresentations
 def margin (d p q S : ℤ) : ℤ := S + d * (q * (p - 1) + p + q) + 22
 
 /-- Uniform bounds for the old coefficient left after choosing one offset
-and one old-prefix representative. The constant 22 is checked, not hidden. -/
+and one old-prefix representative. The digitOffset 22 is checked, not hidden. -/
 theorem residual_bounds (d K p q S L U l c f u z : ℤ)
     (hd : 0 < d) (hK : 0 ≤ K) (hpq : 0 ≤ p + q)
     (hf : 0 ≤ f ∧ f ≤ S) (hc : 0 ≤ c ∧ c ≤ 22)
@@ -63,25 +63,25 @@ theorem mask_representation (n ℓ : ℕ) (old : Fin (2 * n) → ℤ)
     (hd : 0 < d) (hq : 0 < q) (hqp : q < p) (hK : p ≤ (2 : ℤ) ^ ℓ)
     (hcop : IsCoprime p q)
     (hbounds : ∀ f, IsSubsetSum old f → 0 ≤ f ∧ f ≤ S)
-    (hc : 0 ≤ Certificate.constant first second third mask tm ∧
-      Certificate.constant first second third mask tm ≤ 22)
+    (hc : 0 ≤ Certificate.digitOffset first second third mask tm ∧
+      Certificate.digitOffset first second third mask tm ≤ 22)
     (hL : (Certificate.coefficient mask tm).eval p q ≤ L)
     (hU : U ≤ (Certificate.coefficient mask tm).eval p q + p + q)
     (hzlo : d * (2 : ℤ) ^ ℓ * L + margin d p q S ≤ z)
     (hzhi : z ≤ d * (2 : ℤ) ^ ℓ * U - margin d p q S)
     (hres : ∃ f, IsSubsetSum old f ∧
-      d ∣ z - Certificate.constant first second third mask tm - f) :
+      d ∣ z - Certificate.digitOffset first second third mask tm - f) :
     IsSubsetSum (Representations.packedWeights n ℓ old first second third d p q) z := by
   obtain ⟨f, hf, v, hv⟩ := hres
   let u := v - (2 : ℤ) ^ ℓ * (Certificate.coefficient mask tm).eval p q
   have heq : z = f + (d * u + (d * (2 : ℤ) ^ ℓ *
       (Certificate.coefficient mask tm).eval p q +
-      Certificate.constant first second third mask tm)) := by
+      Certificate.digitOffset first second third mask tm)) := by
     dsimp [u]
     nlinarith [hv]
   have hu := residual_bounds d (2 ^ ℓ) p q S L U
     ((Certificate.coefficient mask tm).eval p q)
-    (Certificate.constant first second third mask tm) f u z hd (by positivity)
+    (Certificate.digitOffset first second third mask tm) f u z hd (by positivity)
     (by omega) (hbounds f hf) hc hL hU hzlo hzhi heq
   rw [heq]
   exact Representations.prefix_block_offset n ℓ old first second third d p q f u mask tm
@@ -98,8 +98,8 @@ theorem node_representation (n ℓ : ℕ) (old : Fin (2 * n) → ℤ)
     (hzlo : d * (2 : ℤ) ^ ℓ * node.lo.eval p q + margin d p q S ≤ z)
     (hzhi : z ≤ d * (2 : ℤ) ^ ℓ * node.hi.eval p q - margin d p q S)
     (hres : ∃ f, IsSubsetSum old f ∧
-      (d ∣ z - Certificate.constant first second third node.mask0 node.thirdMask - f ∨
-       d ∣ z - (Certificate.constant first second third node.mask0 node.thirdMask + 1) - f)) :
+      (d ∣ z - Certificate.digitOffset first second third node.mask0 node.thirdMask - f ∨
+       d ∣ z - (Certificate.digitOffset first second third node.mask0 node.thirdMask + 1) - f)) :
     IsSubsetSum (Representations.packedWeights n ℓ old first second third d p q) z := by
   obtain ⟨_, _, _, hlo, hhi, _, hc⟩ := hn
   obtain ⟨c, hc0, hc22, hcfirst, hcsecond, _⟩ := hc third
@@ -163,7 +163,7 @@ theorem node_window (n ℓ d : ℕ) [NeZero d] (old : Fin (2 * n) → ℤ)
     ∃ z, IsSubsetSum (Representations.packedWeights n ℓ old first second third d p q) z ∧
       a ≤ z ∧ z < a + (k : ℤ) := by
   let X := oldResidues n d old
-  let c := Certificate.constant first second third node.mask0 node.thirdMask
+  let c := Certificate.digitOffset first second third node.mask0 node.thirdMask
   have hb := CyclicGaps.gap_spec (CyclicGaps.erode X)
     (CyclicGaps.erode_nonempty X (oldResidues_nonempty n d old))
   rw [CyclicGaps.erosion_exact X (oldResidues_nonempty n d old)] at hb

@@ -33,7 +33,7 @@ open FloorSequence PrefixBounds FECounting FERecurrence FE
 
 noncomputable def seedWidth (α β : ℝ) (n : ℕ) : ℕ := ContiguousSeed.width (values α β n)
 noncomputable def seedConstant (α β : ℝ) : ℝ :=
-  ((term α 0 : ℝ) + (term β 0 : ℝ)) / (2 * (constant α β + 1))
+  ((term α 0 : ℝ) + (term β 0 : ℝ)) / (2 * (deficitFactor α β + 1))
 
 theorem term_lower (α : ℝ) (n : ℕ) : (2 : ℤ) ^ n * term α 0 ≤ term α n := by
   induction n with
@@ -122,12 +122,12 @@ theorem seed_exponential_bound (α β : ℝ)
     rw [← Real.exp_add]
     convert Real.exp_zero using 2
     ring
-  have hQ' : (deficit α β n : ℝ) * E ≤ constant α β * (2 : ℝ) ^ n := by
+  have hQ' : (deficit α β n : ℝ) * E ≤ deficitFactor α β * (2 : ℝ) ^ n := by
     have h := mul_le_mul_of_nonneg_right hQ hE.le
     simpa only [mul_assoc, hcancel, mul_one] using h
   have hEP := exp_count_le_pow α β hb0 hba0 hab0 n
   change E ≤ (2 : ℝ) ^ n at hEP
-  have heE : ((e : ℝ) + 1) * E ≤ (constant α β + 1) * (2 : ℝ) ^ n := by
+  have heE : ((e : ℝ) + 1) * E ≤ (deficitFactor α β + 1) * (2 : ℝ) ^ n := by
     have h := mul_le_mul_of_nonneg_right heq hE.le
     nlinarith
   have hwidth : 0 ≤ (seedWidth α β n : ℝ) + 2 := by positivity
@@ -136,13 +136,13 @@ theorem seed_exponential_bound (α β : ℝ)
   have htotal := total_lower α β hb0 hba0 hab0 n hn
   have htotal' := mul_le_mul_of_nonneg_right htotal hE.le
   have hscaled : (((term α 0 : ℝ) + (term β 0 : ℝ)) * E) * (2 : ℝ) ^ n ≤
-      (2 * (constant α β + 1) * ((seedWidth α β n : ℝ) + 2)) * (2 : ℝ) ^ n := by
+      (2 * (deficitFactor α β + 1) * ((seedWidth α β n : ℝ) + 2)) * (2 : ℝ) ^ n := by
     nlinarith
   have hc := constant_positive α β hb0 hba0
   have hfinal := (mul_le_mul_iff_of_pos_right (by positivity : (0 : ℝ) < 2 ^ n)).mp hscaled
   unfold seedConstant
   rw [div_mul_eq_mul_div]
-  apply (div_le_iff₀ (by linarith : 0 < 2 * (constant α β + 1))).mpr
+  apply (div_le_iff₀ (by linarith : 0 < 2 * (deficitFactor α β + 1))).mpr
   nlinarith
 
 theorem seed_interval_exists (α β : ℝ) (n : ℕ) :

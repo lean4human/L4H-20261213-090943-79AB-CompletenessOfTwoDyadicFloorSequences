@@ -62,7 +62,7 @@ theorem coordinate_upper (α β : ℝ) (n : ℕ)
   have hle : pCoord α β n ≤ term α n := by nlinarith
   exact ⟨hp, hle, lt_of_le_of_lt hle (floor_upper α n)⟩
 
-/-- An explicit, intentionally non-optimal constant depending only on the
+/-- An explicit, intentionally non-optimal coefficient depending only on the
 initial first floor. No future digit, event time, or modulus enters it. -/
 noncomputable def growthConstant (α : ℝ) : ℕ := (16 * (term α 0 + 1) ^ 2).toNat
 

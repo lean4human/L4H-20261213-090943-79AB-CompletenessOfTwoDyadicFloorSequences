@@ -148,7 +148,7 @@ theorem prefix_block_offset (n ℓ : ℕ) (old : Fin (2 * n) → ℤ)
     (huhi : u ≤ (p + q) * ((2 : ℤ) ^ ℓ - 1) - q * (p - 1)) :
     IsSubsetSum (packedWeights n ℓ old first second third d p q)
       (f + (d * u + (d * (2 : ℤ) ^ ℓ * (Certificate.coefficient mask tm).eval p q +
-        Certificate.constant first second third mask tm))) := by
+        Certificate.digitOffset first second third mask tm))) := by
   exact subsetSum_disjSum _ _ _ _ hf (subsetSum_disjSum _ _ _ _
     (block_interval ℓ d p q u hq hqp hK hcop hulo huhi)
     (Certificate.offset_isSubsetSum first second third d (2 ^ ℓ) p q mask tm))
