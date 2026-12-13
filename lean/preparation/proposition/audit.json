@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "严格不等式排除零与负参数。位于零和一之间的正参数仍可在指数零产生零值。",
+      "clause": "positive-parameters",
+      "conclusion": "对于这对参数，要证明用以它们为乘数的二进底数取整序列能覆盖整数上尾。",
+      "definitions": "ℝ 是实数域，两个严格正性假设允许任何大于零的实数，包括介于零和一之间的参数。",
+      "dependencies": "正性使 β 非零并保证实数比值有通常含义，也保证每个乘积为正、向下取整后非负。",
+      "hypotheses": "两项正性须同时给出。随后对 α 除以 β 的实数比值另要求无理性。",
+      "nonvacuity": "取 α 为二的正平方根、β 为一，两者为正且比值无理，确实存在进入结论的参数对。",
+      "quantifiers": "α 与 β 按顺序全称量化。每一对满足全部假设的实数各自进入同一个完备性断言。",
+      "scope_and_credit": "Graham 1971 年第 12 题和 Erdős–Graham 1980 年第 58 页均明示这两个正实数参数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "比值为一或二的任意整数次幂时都落在假设之外。α 与 β 分别无理也无法推出比值无理。",
+      "clause": "irrational-ratio",
+      "conclusion": "每一对满足这个比值条件且两个参数为正的参数都应得到自己的整数完备性阈值。",
+      "definitions": "Irrational 排除所有有理实数值。除法的分子为 α、分母为 β，与两种冻稿相符。",
+      "dependencies": "这项条件仅依赖两个已绑定的实数参数。冻稿的 α/β 与 Lean 的实数除法方向一致。",
+      "hypotheses": "β 的严格正性已保证分母非零。实数比值可以无理，即使其中一个参数是有理数。",
+      "nonvacuity": "α 取二的正平方根而 β 取一，说明比值无理的条件与一个参数为有理数相容。",
+      "quantifiers": "这是每一对 α、β 进入完备性结论的第三个前提，位于该对参数的整数阈值存在量词之前。",
+      "scope_and_credit": "这一条件直接来自 Graham。Yu–Chen 的书面及形式化结论保留该条件，相关有理比值问题范围更广。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "位置 0、1 的自然数商都是 0，因此保留两列首项。位置 2、3 的商均为 1。",
+      "clause": "dyadic-interleave",
+      "conclusion": "交错序列依次产生 ⌊α⌋、⌊β⌋、⌊2α⌋、⌊2β⌋，以后每个指数仍有对应的两项。",
+      "definitions": "位置 i 的自然数除法 i / 2 得到指数。偶数位置用 α，奇数位置用 β，对实数乘积统一用 Int.floor。",
+      "dependencies": "自然数除法和余数给出唯一的奇偶分解。自然数幂的底数明定为实数，向下取整的值为整数。",
+      "hypotheses": "两支共用指定实数底数 2。参数正性和比值无理性继承自外层，对每次计算取整无需附加参数限制。",
+      "nonvacuity": "α 取二的正平方根且 β 取一时，前四个值为 1、1、2、2，四个位置仍分别存在。",
+      "quantifiers": "每个自然数 k 对应两个位置 2k 和 2k+1。指数 k 从零起取遍所有自然数。",
+      "scope_and_credit": "两支共同使用底数二正是 Graham 原文第一问。固定公开 Lean 的 FloorMultiples.interleave 用同一奇偶编码。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "I 与 J 可以交叠，例如都选指数零仍对应两个位置。任意一支可以为空，空和为零。",
+      "clause": "finite-positions",
+      "conclusion": "每个选中的位置贡献一次取整值。任意两个有限指数集 I、J 都可由 2i 与 2j+1 组成一个允许的 F。",
+      "definitions": "Finset ℕ 是无重复的自然数位置集合。拆取偶数位置的商为 I，拆取奇数位置的商为 J。",
+      "dependencies": "偶数与奇数的位置像不相交，且每个位置像各自单射，所以有限分拆和合并都保持全部加数。",
+      "hypotheses": "指数属于包含零的自然数。两列的取整值即使相同，它们的位置仍能依次作为有限集中的两个不同元素。",
+      "nonvacuity": "合法参数 α 为二的正平方根、β 为一时，取 F 为位置 0 和 1 可同时使用两个值为一的项。",
+      "quantifiers": "每个给定的足够大整数 m 可分别选择一个有限位置集 F。选择在参数、整数阈值和 m 之后。",
+      "scope_and_credit": "Graham 第 24 页给每个序列位置一个零或一的系数。Yu–Chen 对不同取整值的强完备性另给更强结论。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "非严格不等式覆盖端点 m=N。若用 m>N 的惯例，可改用 N+1。把阈值提高到至少一也给出自然数上尾的等价表述。",
+      "clause": "integer-threshold",
+      "conclusion": "同一个 N 覆盖这对参数的全部后续整数，逐个 m 的表示可变。升高阈值仍保留这个结论。",
+      "definitions": "整数上尾是全体满足 N ≤ m 的整数。两个整数同时属于 ℤ，因此比较和后续求和都使用整数序。",
+      "dependencies": "固定公开 Lean 在整数的 Filter.atTop 上要求最终属于有限位置和集合，展开即为这里的存在阈值。",
+      "hypotheses": "阈值存在的义务只在给定参数对通过正性和无理比值前提后发生。m 的唯一附加条件是 N ≤ m。",
+      "nonvacuity": "对任意有限整数阈值都有 m=N、N+1 等目标，因而不能通过选择阈值回避表示义务。",
+      "quantifiers": "顺序是任意合格的 α、β，存在一个整数 N，对每个满足 N ≤ m 的整数 m，存在一个表示。",
+      "scope_and_credit": "Graham 第 24 页用所有充分大的整数定义完备性，1980 年重述第 54 页沿用同一定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取整结果可以为零，加入或略去这样的项不改变等式。允许两侧索引集之一为空以及不同位置出现同值。",
+      "clause": "sum-representation",
+      "conclusion": "二列相加得到精确的整数 m。反向把两式指标送到对应奇偶位置，Lean 单个有限和也得到 m。",
+      "definitions": "Finset.sum 对选中位置的整数值逐项相加。按奇偶分开后，等式右侧成为 α 列与 β 列两项有限和。",
+      "dependencies": "有限和对不相交位置并集可拆分。2i、2j+1 除以二分别回到 i、j，故每个加数都与原式对应。",
+      "hypotheses": "I、J 各为自然数的有限子集，由 F 的两个奇偶部分唯一还原。两列的共同指数范围包含零。",
+      "nonvacuity": "合法参数 α 为二的正平方根、β 为一时，两边各选指数零即可表示整数 2，显示编解码实际保留重数。",
+      "quantifiers": "等式在每个达阈值的 m 所对应的存在位置集内成立。表示所用的有限集可以随 m 改变。",
+      "scope_and_credit": "该等式展开 Graham 的有限位置和，也是 Bloom 第 354 题第一问的指数表示。Yu–Chen 的已证结论覆盖整段整数上尾。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4c836d154b12f0bc33c174450121f3046b62dc55658fa633ca57812c2c41e764",
+  "repository": "lean4human/L4H-20261213-090943-79AB-CompletenessOfTwoDyadicFloorSequences",
+  "reviewer_operation": "site-review-3DoTDVzMVVCPii2OvD2Z5KIRah0RVqxom_mEFC0ONKA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Graham 印本第 24 页把 P(S) 定义为序列位置上的有限零一系数和，并以覆盖所有充分大的整数定义完备性。第 36 页第 12 题给出从 ⌊α⌋ 与 ⌊β⌋ 开始的二倍取整序列，为任意正实数且比值无理的参数询问完备性。把第 k 个 α 项和 β 项分别送到 2k 与 2k+1，可在有限位置集与一对有限指数集之间双向转换，保持每个加数及同值项的重数。由整数最终性取阈值 N，再对每个 m ≥ N 取有限位置集，正是冻结目标的量词次序。反过来该目标逐对参数给出原文完备性，目标的否定则给出一对合格参数，其位置和在任意阈值后都有缺项。固定公开 parts.i 的整数 Filter.atTop 展开得到同一上尾。两份冻稿据此完整对应第一问。",
+  "source_digest": "da7dbab72bea2e136875ff39ee07ca7d160903dd1dca9229c52662adbaa53187",
+  "target_id": "proposition"
+}
