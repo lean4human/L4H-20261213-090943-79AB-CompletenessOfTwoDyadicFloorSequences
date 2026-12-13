@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-090943-79AB-CompletenessOfTwoDyadicFloorSequences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "6b4e99e174d3966aa85fc82895ec52d4cc771511a8c1b8b6adfa7cae226378bf",
+      "source": {
+        "revision": "c64a63e23a8d027ef1df1d52c9bd25e9262e0785",
+        "path": "README.md",
+        "sha256": "2d70c4a72419407b6c0be1606ade54ea647dfb148c73714c4e0fc60cb2f2d3c6",
+        "authors": [
+          "Ronald L. Graham"
+        ],
+        "locator": "Graham (1971), Printed p. 36, Problem 12, first question on base two.",
+        "prior_credit": "Graham posed the question in 1971. Yingzhe Yu and Kani Chen proved the full indexed statement in 2026 and obtained strong completeness of the set of nonzero values under finite deletions."
+      },
+      "reading": {
+        "en": {
+          "statement": "Interleave the two sequences $\\bigl(\\lfloor 2^n\\alpha\\rfloor\\bigr)_{n\\ge 0}$ and $\\bigl(\\lfloor 2^n\\beta\\rfloor\\bigr)_{n\\ge 0}$. Is the resulting sequence complete for every pair of parameters satisfying the assumptions? In other words, can every sufficiently large integer $m$ be written as\n$$\nm=\\sum_{i\\in I}\\lfloor 2^i\\alpha\\rfloor+\\sum_{j\\in J}\\lfloor 2^j\\beta\\rfloor\n$$\nfor some finite sets $I,J\\subseteq\\mathbb{N}$?",
+          "title": "Erdős Problem 354 (i) — Completeness of two dyadic floor sequences",
+          "value": "The target records eventual representability by distinct positions in two interleaved dyadic floor sequences for arbitrary positive parameters with irrational ratio."
+        },
+        "zh": {
+          "statement": "把序列 $\\bigl(\\lfloor 2^n\\alpha\\rfloor\\bigr)_{n\\ge 0}$ 和 $\\bigl(\\lfloor 2^n\\beta\\rfloor\\bigr)_{n\\ge 0}$ 交错排列。对每一对满足假设的参数，所得序列都完备吗？也就是说，每个充分大的整数 $m$ 是否都能写成\n$$\nm=\\sum_{i\\in I}\\lfloor 2^i\\alpha\\rfloor+\\sum_{j\\in J}\\lfloor 2^j\\beta\\rfloor\n$$\n其中 $I,J\\subseteq\\mathbb{N}$ 是有限集合？",
+          "title": "Erdős 第 354 题第一问（两个二倍增长取整序列的完备性）",
+          "value": "该命题刻画任意正实数参数在比值为无理数时，两个二倍增长取整序列的交错序列能否按位置表示每个充分大的整数。"
+        }
+      }
+    }
+  }
 }
